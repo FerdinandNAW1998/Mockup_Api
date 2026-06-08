@@ -1,0 +1,110 @@
+{
+    "conditions": {
+        "true": "true",
+        "false": "false",
+        "timeout": "timeout"
+    },
+    "vendors" : {
+        "blacklist" : {
+            "blacklist_npl_check" : "blacklist_npl_check",
+            "blacklist_check" : "blacklist_check",
+            "blacklist_hp_check" : "blacklist_hp_check"
+        }
+    },
+    "endpoints": {
+        "blacklists": {
+            "blacklist_npl_check": "blacklist/blacklist_npl_check",
+            "blacklist_check": "blacklist/blacklist_check",
+            "blacklist_hp_check": "blacklist/blacklist_hp_check"
+        }
+    },
+    "requests" : {
+        "blacklists" : {
+            "blacklist_npl_check": {
+                "nik": "{{nik}}"
+            },
+            "blacklist_check": {
+                "ktp": "{{nik}}"
+            },
+            "blacklist_hp_check": {
+                "ktp": "{{nik}}"
+            }
+        }
+    },
+    "responses": {
+        "blacklists": {
+            "blacklist_npl_check": {
+                "positive_response" : {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "is_blacklist_npl": "false"
+                    }
+                },
+                "negative_response": {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "is_blacklist_npl": "true"
+                    }
+                },
+                "timeout_response": {
+                    "status_code" : "96",
+                    "status_desc" : "System Malfunction",
+                    "message" : "System Malfunction"
+                }
+            },
+
+            "blacklist_check": {
+                "positive_response" : {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "type": "OTHERS",
+                        "result": 1,
+                        "alasan": ""
+                    }
+                },
+                "negative_response": {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "type": "OTHERS",
+                        "result": 19,
+                        "alasan": "HP_GANDA_2_PLUS"
+                    }
+                },
+                "timeout_response" : {
+                    "status_code" : "96",
+                    "status_desc" : "System Malfunction",
+                    "message" : "System Malfunction"
+                }
+            },
+            "blacklist_hp_check": {
+                "positive_response" : {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "type": "OTHERS",
+                        "result": 1,
+                        "alasan": ""
+                    }
+                },
+                "negative_response": {
+                    "status_code": "00",
+                    "status_desc": "Successful",
+                    "response": {
+                        "type": "OTHERS",
+                        "result": 12,
+                        "alasan": "HP_GANDA_2"
+                    }
+                },
+                "timeout_response" : {
+                    "status_code" : "96",
+                    "status_desc" : "System Malfunction",
+                    "message" : "System Malfunction"
+                }
+            }
+        }
+    }
+}

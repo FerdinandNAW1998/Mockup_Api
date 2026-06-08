@@ -1,0 +1,128 @@
+{
+    "nik": "1271025910910002",
+    "conditions": {
+        "true": "true",
+        "false": "false",
+        "timeout": "timeout"
+    },
+    "vendors": {
+        "verify_selfies": {
+            "asliri": "asliri",
+            "vida": "vida",
+            "privy": "privy"
+        }
+    },
+    "endpoints": {
+        "verify_selfies": {
+            "asliri": "asli_ri/verify_biometric",
+            "vida": "vida/kyc",
+            "privy": "privypass/v2/userverification"
+        }
+    },
+    "requests": {
+        "verify_selfies": {
+            "asliri": {
+                "other": "{{nik}}"
+            },
+            "vida": {
+                "govId": "{{nik}}"
+            },
+            "privy": {
+                "nik": "{{nik}}"
+            }
+        }
+    },
+    "responses": {
+        "verify_selfies": {
+            "asliri": {
+                "positive_response": {
+                    "timestamp": 1675665697,
+                    "status": 200,
+                    "errors": [],
+                    "data": {
+                        "name": 100.0,
+                        "pdob": 100.0,
+                        "selfie_photo": 85.0
+                    },
+                    "trx_iD": "BIOVERIFY01",
+                    "ref_id": "AW50ZXJUYWW=-1675665696386"
+                },
+                "negative_response": {
+                   "timestamp": 1675667186, 
+                    "status": 200, 
+                    "errors": [], 
+                    "data": { 
+                        "name": 10.0,
+                        "pdob": 10.0,
+                        "selfie_photo": 10.0
+                    }, 
+                    "trx_id": "Bioverify05", 
+                    "ref_id": "aW50ZXJuYWw=-1675667185993"
+                },
+                "timeout_response": {
+                    "timestamp": 1673504381,
+                    "status": 400,
+                    "error": "Bad Request",
+                    "message": "Input Invalid"
+                }
+            },
+            "vida": {
+                "positive_response": {
+                    "data": {
+                        "eventId": "be22451d-56a5-4798-ae01-afa2efcf7847",
+                        "fields": [
+                            {
+                                "score": 0.19,
+                                "field": "liveness"
+                            }
+                        ],
+                        "certificateIssued": 200
+                    }
+                },
+                "negative_response": {
+                    "data": {
+                        "eventId": "be22451d-56a5-4798-ae01-afa2efcf7847",
+                        "fields": [
+                            {
+                                "score": 0.00,
+                                "field": "liveness"
+                            }
+                        ],
+                        "certificateIssued": 444
+                    }
+                },
+                "timeout_response": {
+                    "timestamp": "2022-11-07T10:43:44.429+00:00",
+                    "status": 404,
+                    "error": "Not Found",
+                    "message": "",
+                    "path": "/services/kyc"
+                }
+            },
+            "privy": {
+                "positive_response": {
+                    "code": 200,
+                    "status": "ok",
+                    "userStatus": "verified",
+                    "balance": 13,
+                    "transaction_id": "deabaaa2-73a1-46a6-9794-45d14a3be4f6",
+                    "message": "digital certificate has been issued"
+                },
+                "negative_response": {
+                    "code": 200,
+                    "status": "ok",
+                    "userStatus": "rejected",
+                    "rejected_code": "R102",
+                    "balance": 12,
+                    "transaction_id": "ceeb66a2-ea88-9id7-9137-aa744a3dae775",
+                    "message": "digital certificate has been held"
+                },
+                "timeout_response": {
+                    "code": 500,
+                    "status": "failed",
+                    "message": "internal server error"
+                }
+            }
+        }
+    }
+}

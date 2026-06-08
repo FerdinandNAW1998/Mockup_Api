@@ -1,0 +1,10 @@
+{
+    "header" : {
+        "Content-Type": "application/json",
+        "apikey": "asdf123",
+        "Authorization": "Basic aXRfcWE6cXdlcnR5MTIz",
+        "Cookie": "SERVERID=kong-uat191"
+    },
+
+    "url" : "http://kong-uat.megafinance.co.id:8000/api-mockup/insert"
+}
